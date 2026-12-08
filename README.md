@@ -96,17 +96,17 @@ Follow the instructions on the notebook and work through the notebooks in sequen
 **Virtual robot (Duckiematrix).** Create a virtual Duckiebot (once) and start it:
 
 ```
-dts duckiebot virtual create --type duckiebot --configuration DB21J [VBOT]
-dts duckiebot virtual start [VBOT]
+dts duckiebot virtual create --type duckiebot --configuration DB21J ROBOT_NAME
+dts duckiebot virtual start ROBOT_NAME
 ```
 
-where `[VBOT]` can be anything you like (but remember it for later).
+where `ROBOT_NAME` can be anything you like (but remember it for later).
 You should see it with a status `Booting` and finally `Ready` if you look at `dts fleet discover`:
 
 ```
      | Hardware |   Type    | Model |  Status  | Hostname
 ---  | -------- | --------- | ----- | -------- | ---------
-[VBOT] |  virtual | duckiebot | DB21J |  Ready   | [VBOT].local
+ROBOT_NAME |  virtual | duckiebot | DB21J |  Ready   | ROBOT_NAME.local
 ```
 
 Now that your virtual robot is ready, you can start the Duckiematrix. From this exercise directory, do:
