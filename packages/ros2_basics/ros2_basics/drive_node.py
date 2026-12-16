@@ -2,8 +2,8 @@
 """Drive the Duckiebot from a ROS 2 node.
 
 The node publishes `duckietown_msgs/msg/Twist2DStamped` commands (a forward speed `v` in m/s and
-an angular speed `omega` in rad/s) on `car_cmd_switch_node/cmd`. The `kinematics_node` of the
-Duckiebot's ROS 2 stack turns them into wheel commands.
+an angular speed `omega` in rad/s) on `car_cmd`, the topic the `kinematics_node` of the Duckiebot's
+ROS 2 stack reads and turns into wheel commands.
 
 - `v`, `omega`, `rate_hz`, `max_duration` are parameters: change them live with `ros2 param set`
   or with a `ParamPanel` in the notebooks;
@@ -40,7 +40,7 @@ class DriveNode(Node):
                                f"radius {self.wheels.radius} m ({self.wheels.source})")
 
         # publisher: car commands for the kinematics node of the robot
-        self.pub_cmd = self.create_publisher(Twist2DStamped, "car_cmd_switch_node/cmd", 10)
+        self.pub_cmd = self.create_publisher(Twist2DStamped, "car_cmd", 10)
 
         # services driven from the terminal or from the notebook panels (ActionButtons)
         self.create_service(Trigger, "~/start", self.srv_start)

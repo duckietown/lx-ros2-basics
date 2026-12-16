@@ -199,13 +199,6 @@ source install/setup.bash
   The terminal must be pointed at the robot's router: `dt-ros2-connect ROBOT_NAME` (it exports
   `ZENOH_CONFIG_OVERRIDE` and runs `ros2 daemon stop`). Every new terminal needs it again. The `workbench` container and the
   `RosSession` cells of the notebooks do this automatically.
-- **The robot does not move but `drive_node` publishes.** Check which topic the robot's kinematics
-  node reads: `ros2 node info /ROBOT_NAME/kinematics_node`. Current robot images subscribe to
-  `/ROBOT_NAME/car_cmd_switch_node/cmd` (the default of this LX); robot images built before
-  2026-10-20 subscribe to `/ROBOT_NAME/car_cmd`. For those, launch with
-  `ros2 launch ros2_basics drive_node.launch.py veh:=ROBOT_NAME car_cmd_topic:=car_cmd`, or run
-  `dts code workbench` with the environment variable `CAR_CMD_TOPIC=car_cmd` set. [Notebook 11](./notebooks/11_names_and_remapping.ipynb) explains
-  this remapping.
 
 **Time to [Start the first Notebook!](./notebooks/01_navigating_file_system.ipynb)**
 

@@ -6,7 +6,7 @@ A timer fires `rate_hz` times per second; every time it does, the callback fills
 
 Both the text and the rate are ROS 2 *parameters*: their defaults live in
 `config/my_publisher_node/default.yaml` and they can be changed while the node runs with
-`ros2 param set <node> message "..."` or from a notebook panel.
+`ros2 param set <node> message "..."`.
 """
 import rclpy
 from rclpy.node import Node
@@ -52,12 +52,10 @@ class MyPublisherNode(Node):
         self.get_logger().info(f"parameter {name} = {value!r}")
 
     def _publish_message(self) -> None:
-        """Create, log and publish one message (invoked by the timer)."""
+        """Create and publish one message (invoked by the timer)."""
         msg = String()
         msg.data = f"{self.params.message} [{self._count}]"
         self._count += 1
-        # the log shows what the node sends; `publish` hands the message to the middleware
-        self.get_logger().info(f'publishing: "{msg.data}"')
         self._publisher.publish(msg)
 
 
